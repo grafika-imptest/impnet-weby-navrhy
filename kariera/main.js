@@ -40,10 +40,11 @@
 
   // Navigace a paralax symbolu za Petrou
   const nav = $('#nav'), con = $('.con__v'); let last = scrollY, queued = false;
-  const ram = $('.reel'); // maska úvodu se rozevírá, než rám dojede k hornímu okraji
+  const uvod = $('.hero'), ram = $('.reel'); // maska úvodu se rozevírá, než rám dojede k hornímu okraji
   const onScroll = () => {
     queued = false; const y = scrollY;
     if (!calm) { const b = con.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) con.style.setProperty('--jede', (b.bottom / (innerHeight + b.height)).toFixed(4)); }
+    if (!calm && y < uvod.offsetHeight) uvod.style.setProperty('--logo', (y * .45).toFixed(1) + 'px'); // symbol v pozadí jede pomaleji než tým
     if (!calm && y < innerHeight * 2) { const od = ram.getBoundingClientRect().top + y - innerHeight * .12; ram.style.setProperty('--p', Math.min(1, Math.max(0, y / od)).toFixed(4)); }
     nav.classList.toggle('is-small', y > 40);
     if (Math.abs(y - last) > 6) { nav.classList.toggle('is-away', y > last && y > 500); last = y; }

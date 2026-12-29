@@ -54,3 +54,4 @@ h2{font-size:clamp(32px,3.4vw,56px);line-height:1.02;letter-spacing:-.045em;text
 /* Spojená stránka: zdůvodnění navazuje na náhledy */
 .tri{padding-bottom:var(--s)}#proc{scroll-margin-top:0}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+main>section:last-child{padding-bottom:170px}

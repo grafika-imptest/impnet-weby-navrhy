@@ -40,13 +40,15 @@
 
   // Navigace a paralax symbolu za Petrou
   const nav = $('#nav'), con = $('.con__v'); let last = scrollY, queued = false;
+  const ram = $('.reel'); // maska úvodu se rozevírá, než rám dojede k hornímu okraji
   const onScroll = () => {
     queued = false; const y = scrollY;
     if (!calm) { const b = con.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) con.style.setProperty('--jede', (b.bottom / (innerHeight + b.height)).toFixed(4)); }
+    if (!calm && y < innerHeight * 2) { const od = ram.getBoundingClientRect().top + y - innerHeight * .12; ram.style.setProperty('--p', Math.min(1, Math.max(0, y / od)).toFixed(4)); }
     nav.classList.toggle('is-small', y > 40);
     if (Math.abs(y - last) > 6) { nav.classList.toggle('is-away', y > last && y > 500); last = y; }
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll(); addEventListener('resize', onScroll);
   const links = $$('.nav__links a:not(.btn)');
   const spy = new IntersectionObserver(es => es.forEach(e => links.forEach(a => { if (a.hash === '#' + e.target.id) a.classList.toggle('is-on', e.isIntersecting); })), { rootMargin: '-45% 0px -54% 0px' });
   links.forEach(a => spy.observe($(a.hash)));
@@ -57,7 +59,7 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('m-open')) { setMenu(false); tog.focus(); } });
   matchMedia('(min-width:1001px)').addEventListener('change', () => setMenu(false));
 
-  const ROZMERY = {bryksa: [1200, 955], horelica: [938, 1200], hutter: [914, 1169], pavlicek: [938, 1200], husnaj: [938, 1200], ourednicek: [938, 1200]};
+  const ROZMERY = {bryksa: [938, 1201], horelica: [938, 1200], hutter: [914, 1169], pavlicek: [938, 1200], husnaj: [938, 1200], ourednicek: [938, 1200]};
   // Volné pozice: počet v tlačítku vždy odpovídá seznamu. Prázdný stav ukáže adresa s ?pozice=0
   if (new URLSearchParams(location.search).get('pozice') === '0') $$('.poz__l li').forEach(l => l.remove());
   const count = $$('.poz__l li').length;
@@ -68,7 +70,7 @@
   const tabs = (wrap, items, name, show) => {
     items.forEach((it, i) => { const b = el('button', { type: 'button', textContent: name(it) }); b.addEventListener('click', () => pick(i)); wrap.append(b); });
     const pick = i => { [...wrap.children].forEach((b, n) => b.setAttribute('aria-pressed', n === i)); show(items[i]); if (wrap.scrollWidth > wrap.clientWidth) { const b = wrap.children[i]; wrap.scrollTo({ left: b.offsetLeft - wrap.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); } };
-    pick(0);
+    pick(0); return pick;
   };
   // Nová fotka nahradí starou, až když je stažená
   const swap = (img, src, alt, size) => {
@@ -86,10 +88,40 @@
   ];
   // Krátká slova nezůstávají na konci řádku
   const nb = s => s.replace(/(^|\s)([aikosuvz])\s/gi, '$1$2\u00a0');
-  tabs($('.lid__l'), LIDE, p => p[0], ([jmeno, role, k, text]) => {
+  const kolega = tabs($('.lid__l'), LIDE, p => p[0], ([jmeno, role, k, text]) => {
     $('.lid__t blockquote').textContent = '„' + nb(text) + '“'; $('.lid__t figcaption').replaceChildren(jmeno, el('span', { className: 'mute', textContent: role }));
-    swap($('.lid__p img'), `img/lide-${k}.webp`, jmeno, ROZMERY[k]);
+    swap($('.lid__p img'), `img/lide-${k}.webp?v=2`, jmeno, ROZMERY[k]);
   });
+
+  // Kolegové se po chvíli přepnou sami; delší citát má víc času. Stojí mimo obraz, při čtení pod kurzorem a při ovládání z klávesnice
+  {
+    const box = $('.lid__t'), fig = $('.lid__t figure'), faces = [...$('.lid__l').children], line = $('.lid__c i'), [stop, prev, next] = $$('.lid__b button');
+    let run = !calm, seen = false, over = false, keys = false, timer;
+    const at = () => faces.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+    const sync = () => {
+      if (run && seen && !over && !keys && !document.hidden) timer.play(); else timer.pause();
+      fig.setAttribute('aria-live', run ? 'off' : 'polite');
+      stop.classList.toggle('is-off', !run); stop.setAttribute('aria-label', run ? 'Pozastavit střídání' : 'Spustit střídání');
+    };
+    const restart = () => {
+      timer?.cancel();
+      timer = line.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: Math.max(5000, LIDE[at()][3].length * 48), fill: 'both' });
+      timer.pause(); timer.onfinish = () => step(1);
+      if (!calm) fig.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+      sync();
+    };
+    const step = d => { kolega((at() + d + faces.length) % faces.length); restart(); };
+    faces.forEach(b => b.addEventListener('click', restart));
+    prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    stop.addEventListener('click', () => { run = !run; keys = false; sync(); });
+    fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; sync(); } });
+    fig.addEventListener('pointerleave', () => { over = false; sync(); });
+    box.addEventListener('focusin', e => { keys = e.target !== stop && e.target.matches(':focus-visible'); sync(); });
+    box.addEventListener('focusout', () => { keys = false; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    restart();
+    new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; sync(); }, { threshold: .35 }).observe(box);
+  }
 
   const MISTA = [
     ['Pracovní prostor', 'kancelare', 'Kolegové při poradě u velkého dřevěného stolu', 'Velké stoly, monitory a kvalitní židle. A kdyby něco chybělo, rádi doplníme.', [1600, 900]],
@@ -118,4 +150,22 @@
       done.textContent = 'Takhle bude vypadat potvrzení: Díky, máme to. Petra se ti ozve do 48 hodin. (Zkušební verze, zpráva se neodeslala.)';
     }, 900);
   });
+})();
+
+(() => {
+  // Portréty do tlačítek s kolegy; --w srovnává velikost hlav mezi fotkami
+  const LIDE = [['bryksa', '96%', 938, 1201], ['horelica', '96%', 938, 1200], ['hutter', '96%', 914, 1169], ['pavlicek', '96%', 938, 1200], ['husnaj', '96%', 938, 1200], ['ourednicek', '96%', 938, 1200]];
+  document.querySelectorAll('.lid__l button').forEach((b, i) => {
+    const [k, w, width, height] = LIDE[i], box = document.createElement('span');
+    const img = Object.assign(document.createElement('img'), { alt: '', loading: 'lazy', width, height, src: `img/lide-${k}.webp?v=2` });
+    img.style.setProperty('--w', w); box.append(img); b.prepend(box);
+  });
+
+  // Pás fotek: prst, kolečko, šipky na klávesnici i dvě tlačítka
+  const pas = document.querySelector('.pas__l'), [prev, next] = document.querySelectorAll('.pas__b button');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = () => { prev.disabled = pas.scrollLeft < 8; next.disabled = pas.scrollLeft > pas.scrollWidth - pas.clientWidth - 8; };
+  const go = d => pas.scrollBy({ left: d * pas.clientWidth * .7, behavior: calm ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  pas.addEventListener('scroll', state, { passive: true }); addEventListener('resize', state); state();
 })();

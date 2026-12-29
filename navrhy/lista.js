@@ -2,7 +2,7 @@
 (() => {
   const base = new URL('../', document.currentScript.src), here = location.pathname.replace(/index\.html$/, '');
   const at = p => here === new URL(p, base).pathname;
-  const kar = at('kariera/') || at('kariera/verze-b.html');
+  const kar = at('kariera/');
   const link = (p, text, on, short) => `<a href="${new URL(p, base)}"${on ? ' aria-current="page"' : ''}>${short ? `<b>${text}</b><i aria-hidden="true">${short}</i>` : text}</a>`;
   const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
@@ -15,8 +15,8 @@
     @media(hover:hover){a:not([aria-current]):hover{background:#333}}
     @media(max-width:700px){:host{left:10px;bottom:10px;max-width:calc(100vw - 20px)}a{padding:0 12px;font-size:15px}b:has(+i){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}i{display:inline}}
     @media print{:host{display:none}}
-  </style><nav aria-label="Přepínání návrhů"><div>${link('navrhy/', 'Přehled', at('navrhy/'))}${link('v2/', 'IMPnet', at('v2/'))}${link('golf/', 'Golfový den', at('golf/'), 'Golf')}${link('kariera/', 'Kariéra', kar)}${link('navrhy/proc.html', 'Proč takhle', at('navrhy/proc.html'), 'Proč')}</div>${kar ? `<div>${link('kariera/', 'Verze A', at('kariera/'))}${link('kariera/verze-b.html', 'Verze B', !at('kariera/'))}</div>` : ''}</nav>`;
+  </style><nav aria-label="Přepínání návrhů"><div>${link('navrhy/', 'Přehled', at('navrhy/'))}${link('v2/', 'IMPnet', at('v2/'))}${link('golf/', 'Golfový den', at('golf/'), 'Golf')}${link('kariera/', 'Kariéra', kar)}${link('navrhy/proc.html', 'Proč takhle', at('navrhy/proc.html'), 'Proč')}</div></nav>`;
   document.body.append(host);
   // Konec patičky zůstane čitelný i pod lištou
-  const st = document.createElement('style'); st.textContent = '.foot{padding-bottom:96px!important}@media(max-width:700px){.foot{padding-bottom:' + (kar ? 140 : 90) + 'px!important}}'; document.head.append(st);
+  const st = document.createElement('style'); st.textContent = '.foot{padding-bottom:96px!important}@media(max-width:700px){.foot{padding-bottom:90px!important}}'; document.head.append(st);
 })();

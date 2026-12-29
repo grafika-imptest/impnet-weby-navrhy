@@ -67,18 +67,18 @@
 
   // Navigace: dolů se schová, nahoru vrátí
   const nav = $('#nav'); let last = scrollY;
-  const par = calm ? [] : $$('[data-px]');
   // Symbol se posouvá jinou rychlostí než portrét před ním: 1 = plocha vjíždí zdola, 0 = odjela nahoru
   const obrysy = calm ? [] : $$('.post--1,.con__v');
   let queued = false;
+  const ram = $('.reel'); // maska úvodu se rozevírá, než rám dojede k hornímu okraji
   const onScroll = () => {
     queued = false; const y = scrollY;
     obrysy.forEach(el => { const b = el.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) el.style.setProperty('--jede', (b.bottom / (innerHeight + b.height)).toFixed(4)); });
+    if (!calm && y < innerHeight * 2) { const od = ram.getBoundingClientRect().top + y - innerHeight * .12; ram.style.setProperty('--p', Math.min(1, Math.max(0, y / od)).toFixed(4)); }
     nav.classList.toggle('is-small', y > 40);
     if (Math.abs(y - last) > 6) { nav.classList.toggle('is-away', y > last && y > 500); last = y; }
-    par.forEach(f => { const b = f.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) f.firstElementChild.style.transform = `translateY(${-(1 - (b.bottom / (innerHeight + b.height))) * 10.5}%)`; });
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll(); addEventListener('resize', onScroll);
   const links = $$('.nav__links a:not(.btn)');
   const spy = new IntersectionObserver(es => es.forEach(e => links.forEach(a => { if (a.hash === '#' + e.target.id) a.classList.toggle('is-on', e.isIntersecting); })), { rootMargin: '-45% 0px -54% 0px' });
   links.forEach(a => spy.observe($(a.hash)));

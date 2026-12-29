@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IMPnet//Golfovy den//CS
+BEGIN:VEVENT
+UID:golfovy-den-2027@impnet.cz
+DTSTAMP:20261229T120000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Golfový den IMPnet\, 16. ročník
+DESCRIPTION:Kontakt: Petra Švaříčková\, +420 739 323 974\, info@impnet.cz
+URL:https://golfovyden.cz/
+END:VEVENT
+END:VCALENDAR

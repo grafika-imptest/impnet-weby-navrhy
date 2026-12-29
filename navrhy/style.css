@@ -1,0 +1,37 @@
+/* Přehled návrhů a designový statement */
+:root{color-scheme:light;--ink:#0d0d0d;--paper:#fff;--mist:#f1f1f0;--line:#d9d9d7;--mute:#5b5b59;--blue:#1f6bf0;--green:#0e7d30;--red:#d8101d;
+  --x:max(clamp(20px,5.4vw,96px),(100vw - 1360px)/2);--g:clamp(16px,1.7vw,28px);--s:clamp(76px,8vw,132px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "Host Grotesk",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0;font-weight:400}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1{font-size:clamp(42px,5.6vw,92px);line-height:.98;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:clamp(32px,3.4vw,56px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.link{display:inline-block;padding:10px 0 7px;border-bottom:1px solid;transition:color .3s}
+@media(hover:hover){.link:hover{color:var(--blue)}}
+.top{padding:28px var(--x) 0}.top img{height:44px;width:auto}
+
+/* Přehled */
+.uvod{display:grid;grid-template-columns:2fr 1fr;gap:28px var(--g);align-items:end;padding:clamp(44px,5vw,80px) var(--x) clamp(34px,3.4vw,54px)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);padding:0 var(--x) 120px}
+.web__o{position:relative;display:block;height:min(68vh,720px);min-height:420px;overflow:hidden;background:var(--mist);box-shadow:0 0 0 1px var(--line)}
+.web__o img{position:absolute;inset:0 0 auto;width:100%;height:auto;transition:transform 1s var(--ease)}
+.web h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.035em;margin-top:20px}.web p{margin-top:6px;color:var(--mute)}
+.web .link{color:var(--ink);margin-right:20px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.web__o:hover img,.web__o:focus-visible img{transform:translateY(calc(-100% + min(68vh,720px)));transition:transform 9s cubic-bezier(.3,0,.5,1)}}
+
+/* Statement */
+.st{padding:clamp(52px,7vw,110px) var(--x) var(--s)}.st p{max-width:33em;margin-top:32px;font-size:clamp(20px,1.7vw,26px);line-height:1.36;letter-spacing:-.022em}
+.b{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px var(--g);align-items:start;padding-block:var(--s);margin-inline:var(--x);border-top:1px solid var(--line)}
+.b__t{grid-column:1/6}.b__t p{margin-top:22px;max-width:32em}.b__o{grid-column:7/-1}
+.b__o figcaption{margin-top:12px;color:var(--mute);font-size:16px}.b__o>img,.b__o figure>img{width:100%;height:auto}
+.dvoj{display:grid;grid-template-columns:1fr 1fr}.dvoj div{display:grid;place-items:center;aspect-ratio:1;padding:12%}.dvoj img{width:100%;max-width:210px;height:auto}
+.dvoj div:first-child{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.dvoj div:last-child{background:var(--ink)}
+.barvy{display:grid;grid-template-columns:repeat(3,1fr)}.barvy div{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4.4;padding:18px;color:#fff}
+.loga{display:grid;gap:0}.loga div{display:flex;align-items:center;height:clamp(96px,10vw,150px);border-bottom:1px solid var(--line)}.loga div:first-child{border-top:1px solid var(--line)}.loga img{width:auto;height:clamp(46px,4.6vw,68px)}.loga .g{height:clamp(30px,3vw,44px)}
+.konec{padding:var(--s) var(--x) 150px;background:var(--ink);color:#fff}.konec .link{margin:28px 30px 0 0;font-size:20px}.konec :focus-visible{outline-color:#fff}
+@media(hover:hover){.konec .link:hover{color:#fff;border-bottom-color:transparent}}
+@media(max-width:900px){
+  .uvod{grid-template-columns:1fr}.tri{grid-template-columns:1fr;gap:48px}.web__o{height:auto;min-height:0;aspect-ratio:1/1.05}.web__o:hover img,.web__o:focus-visible img{transform:none}
+  .b__t,.b__o{grid-column:1/-1}.barvy div{padding:12px;font-size:16px}
+}

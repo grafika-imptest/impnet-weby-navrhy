@@ -15,7 +15,7 @@
     @media(hover:hover){a:not([aria-current]):hover{background:#333}}
     @media(max-width:700px){:host{left:10px;bottom:10px;max-width:calc(100vw - 20px)}a{padding:0 12px;font-size:15px}b:has(+i){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}i{display:inline}}
     @media print{:host{display:none}}
-  </style><nav aria-label="Přepínání návrhů"><div>${link('navrhy/', 'Přehled', at('navrhy/'))}${link('v2/', 'IMPnet', at('v2/'))}${link('golf/', 'Golfový den', at('golf/'), 'Golf')}${link('kariera/', 'Kariéra', kar)}${link('navrhy/proc.html', 'Proč takhle', at('navrhy/proc.html'), 'Proč')}</div></nav>`;
+  </style><nav aria-label="Přepínání návrhů"><div>${link('navrhy/', 'Přehled', at('navrhy/'))}${link('v2/', 'IMPnet', at('v2/'))}${link('golf/', 'Golfový den', at('golf/'), 'Golf')}${link('kariera/', 'Kariéra', kar)}</div></nav>`;
   document.body.append(host);
   // Konec patičky zůstane čitelný i pod lištou
   const st = document.createElement('style'); st.textContent = '.foot{padding-bottom:96px!important}@media(max-width:700px){.foot{padding-bottom:90px!important}}'; document.head.append(st);

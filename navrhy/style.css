@@ -55,3 +55,7 @@ h2{font-size:clamp(32px,3.4vw,56px);line-height:1.02;letter-spacing:-.045em;text
 .tri{padding-bottom:var(--s)}#proc{scroll-margin-top:0}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 main>section:last-child{padding-bottom:170px}
+/* Červený křížek u věcí, které na webech schválně nejsou */
+.ot--v dt{position:relative;padding-left:1.35em}
+.ot--v dt::before{content:"";position:absolute;left:0;top:.2em;width:.76em;height:.76em;background:linear-gradient(var(--red),var(--red)) 50%/100% .09em no-repeat,linear-gradient(var(--red),var(--red)) 50%/.09em 100% no-repeat;transform:rotate(45deg)}
+@media(max-width:900px){.ot--v dd{padding-left:calc(1.35*clamp(23px,2.1vw,34px))}}

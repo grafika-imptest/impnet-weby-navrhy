@@ -37,7 +37,7 @@
     }
     return rows;
   };
-  const texts = calm ? [] : $$('.hero__side .t4,.svc h3,.svc__txt>p,.ref__p,.case h3,.case__cat,.case__cap>p,.step h3,.step p,.about__b p,.nums dt,.part__p,.posts__l h3,.rev blockquote');
+  const texts = calm ? [] : $$('.hero__side .t4,.svc:not(.svc--brave) h3,.svc__txt>p,.ref__p,.case h3,.case__cat,.case__cap>p,.step h3,.step p,.about__b p,.nums dt,.part__p,.posts__l h3,.rev blockquote');
   const order = el => { const g = el.closest('.svc,.case,.step,.post'); return g ? texts.filter(t => g.contains(t)).indexOf(el) : 0; };
   const rise = el => {
     const html = el.innerHTML, wait = (el.matches('.hero__side *') ? .45 : 0) + order(el) * .09 + (+el.closest('.step')?.style.getPropertyValue('--n') || 0) * .12;
@@ -113,7 +113,7 @@
     btn.addEventListener('click', () => { wants.set(v, v.paused); if (v.paused) v.play().catch(() => {}); else v.pause(); });
     vio.observe(v);
   };
-  player($('#reel'), small ? 'img/showreel-m.mp4?c=2' : 'img/showreel.mp4?c=2', $('.reel button'));
+  player($('#reel'), small ? 'img/showreel-m.mp4?c=3' : 'img/showreel.mp4?c=3', $('.reel button'));
   $$('[data-auto]').forEach(v => vio.observe(v));
 
   // BRAVE: kapitola se rozsvítí podle času videa, klik na ni video přetočí

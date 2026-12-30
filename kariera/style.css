@@ -479,7 +479,12 @@ html.lenis{scroll-behavior:auto}
 .vol__d,.vol__b{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,.4vw,7px)}
 .vol__d{margin-bottom:8px;font-size:16px;line-height:1.2}
 .vol__b{flex:1;grid-auto-rows:minmax(26px,1fr)}.vol__b i{background:#fff}
-.js .vol .vol__b i{transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--rise) calc(.35s + var(--i)*.035s)}.js .vol.in .vol__b i{transform:none}
+/* Políčko vyroste zdola a jeho fajfka se hned dokreslí */
+.vol__b i{position:relative;--od:calc(.3s + var(--i)*.055s)}
+.vol__b svg{position:absolute;inset:0;margin:auto;width:auto;height:min(68%,46px);aspect-ratio:1;fill:none;stroke:var(--acc);stroke-width:2.6;overflow:visible}
+.vol__b path{stroke-dasharray:1 2}
+.js .vol .vol__b i{clip-path:inset(100% 0 0);transition:clip-path .6s var(--rise) var(--od)}.js .vol.in .vol__b i{clip-path:inset(0)}
+.js .vol .vol__b path{stroke-dashoffset:1.05;transition:stroke-dashoffset .5s cubic-bezier(.3,0,.2,1) calc(var(--od) + .2s)}.js .vol.in .vol__b path{stroke-dashoffset:0}
 .vol__x{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);font-size:18px;line-height:1.25;letter-spacing:-.015em}
 .vol__x li{display:flex;gap:12px}.vol__x i{position:relative;flex:none;width:24px;height:24px;border:1.5px solid #fff}
 .vol__x i::before,.vol__x i::after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:1.5px;background:#fff}.vol__x i::after{rotate:90deg}
@@ -498,7 +503,7 @@ html.lenis{scroll-behavior:auto}
   .vol{display:flex;margin-inline:calc(var(--x)*-1);padding:22px var(--x) 24px}.vol__n{flex-direction:row;align-items:flex-end}.vol__n b{font-size:36vw}.vol__b{grid-auto-rows:22px}.vol__x{grid-template-columns:1fr;gap:10px}
   .ben__s>div{grid-template-columns:1fr;gap:10px}.ben__s h3{padding:0}
 }
-@media(prefers-reduced-motion:reduce){.js .vol .vol__b i{transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.js .vol .vol__b i{clip-path:none;transition:none}.js .vol .vol__b path{stroke-dashoffset:0;transition:none}}
 
 /* Karty pozic: při najetí vyjede v pravém dolním rohu šipka, stejně jako u článků na webu IMPnet */
 .po{overflow:hidden}

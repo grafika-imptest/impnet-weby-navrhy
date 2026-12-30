@@ -145,7 +145,8 @@ html.lenis{scroll-behavior:auto}
 .gal__duo button{aspect-ratio:auto;position:relative}.gal__duo img{position:absolute;inset:0}
 .gal__row.is-short button{flex:none;height:clamp(260px,30vw,520px)}
 .gal__row img{width:100%;height:100%;object-fit:cover}
-@media(hover:hover){.gal__row button:hover img{transform:scale(1.03)}}
+.js .gal__row img[data-img]{transition:clip-path 1.3s cubic-bezier(.24,.36,0,1),transform 1.8s cubic-bezier(.3,0,.2,1)}
+@media(hover:hover){.gal__row button:hover img{transform:scale(1.025)}}
 .gal__b{padding:clamp(32px,3.4vw,56px) var(--x) 0}
 
 .lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:#fff}
